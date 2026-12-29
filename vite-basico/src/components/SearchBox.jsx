@@ -1,5 +1,11 @@
+import { useState } from "react";
+
 function SearchBox() {
+  
+  const [city, setCity] = useState("")
+
   return (
+    <>
     <section className="search-box">
       <label>
         Ciudad
@@ -15,6 +21,7 @@ function SearchBox() {
       </label>
       <button>Buscar</button>
     </section>
+    </>
   );
 }
 
