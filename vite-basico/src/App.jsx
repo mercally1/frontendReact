@@ -1,122 +1,87 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app">
+      <header className="header">
+        <h1>Platzi-host</h1>
+        <nav>
+          <a href="#">Alojamientos</a>
+          <a href="#">Experiencias</a>
+          <a href="#">Anfitriones</a>
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
+      <main className="main-content">
+        <section className="hero">
+          <div>
+            <p className="eyebrow">Clon educativo estilo Platzi-host</p>
+            <h2>Encuentra tu próximo alojamiento</h2>
+            <p>Explora departamentos, casas y cabañas para tu próxima aventura.</p>
+          </div>
+        </section>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <section className="search-box">
+          <label>
+            Ciudad
+            <input type="text" placeholder="Santiago, Chile" />
+          </label>
+          <label>
+            Tipo
+            <input type="text" placeholder="Apartamento" />
+          </label>
+          <label>
+            Huéspedes
+            <input type="number" placeholder="2" />
+          </label>
+          <button>Buscar</button>
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <section className="properties-section">
+          <div className="section-title">
+            <h3>Alojamientos disponibles</h3>
+            <p>Primeros pasos con React: estructura visual en JSX.</p>
+          </div>
+
+          <div className="properties-grid">
+            <article className="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2"
+                alt="Apartamento moderno"
+              />
+              <div className="property-card-content">
+                <h4>Apartamento moderno</h4>
+                <p>Santiago, Chile</p>
+                <strong>$75 / noche</strong>
+              </div>
+            </article>
+
+            <article className="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+                alt="Casa frente al lago"
+              />
+              <div className="property-card-content">
+                <h4>Casa frente al lago</h4>
+                <p>Bariloche, Argentina</p>
+                <strong>$120 / noche</strong>
+              </div>
+            </article>
+
+            <article className="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1494526585095-c41746248156"
+                alt="Loft urbano"
+              />
+              <div className="property-card-content">
+                <h4>Loft urbano</h4>
+                <p>Ciudad de México, México</p>
+                <strong>$90 / noche</strong>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
